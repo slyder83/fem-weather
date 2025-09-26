@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Mentor | Weather App</title>
+    <link rel="icon" href="./assets/images/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+    <a href="#main" class="visually-hidden skip-link">Skip to main content</a>
+
+    <header class="header wrapper">
+        <div class="header__content">
+            <a class="header__homelink" href="./">
+                <img class="header__logo" src="./assets/images/logo.svg" alt="Weather Now Home" width="197" height="40">
+            </a>
+    
+            <label for="ddlUnits" class="visually-hidden">Units</label>
+            <select class="dropdown header__dropdown" name="units" id="ddlUnits" aria-label="Units">
+                <option value="">Units</option>
+                <option value="C">&deg;C</option>
+                <option value="F">&deg;F</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="main" class="main wrapper">
+        <section class="hero">
+            <div class="hero__content">
+                <h1 class="hero__title">How's the sky looking today?</h1>
+    
+                <div class="hero__search">
+                    <label for="textSearch" class="visually-hidden">Search for a place</label>
+                    <input id="textSearch" class="hero__textbox" type="text" name="search" placeholder="Search for a place...">
+                    <button id="btnSearch" class="hero__button" type="button">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard">
+            <section class="current">
+                    <h2 class="visually-hidden">Current Location Temperature</h2>
+                
+                    <div class="current__weather">
+                        <div class="current__location">
+                            <div id="dvCityCountry" class="current__city"></div>
+                            <div id="dvCurrentDate" class="current__date"></div>
+                        </div>
+                        <div class="current__info">
+                            <img class="current__icon" src="./assets/images/icon-sunny.webp" alt="Current weather" width="320" height="320">
+                            <div class="current__temp"><span id="dvCurrentTemp"></span>&deg;</div>
+                        </div>
+                    </div>
+                
+                    <div class="current__conditions">
+                        <div class="current__condition block">
+                            <p class="current__condition-title">Feels Like</p>
+                            <p class="current__condition-value"><span id="pFeelsLike"></span>&deg;</p>
+                        </div>
+                        <div class="current__condition block">
+                            <p class="current__condition-title">Humidity</p>
+                            <p class="current__condition-value"><span id="pHumidity"></span>%</p>
+                        </div>
+                        <div class="current__condition block">
+                            <p class="current__condition-title">Wind</p>
+                            <p id="pWind" class="current__condition-value"></p>
+                        </div>
+                        <div class="current__condition block">
+                            <p class="current__condition-title">Precipitation</p>
+                            <p id="pPrecipitation" class="current__condition-value"></p>
+                        </div>
+                    </div>
+            </section>
+                
+            <section class="daily">
+                    <h2 class="section__title daily__title">Daily forecast</h2>
+                    <div class="daily__forecast">
+                        <div id="dvForecastDay1" class="daily__day block"></div>
+                        <div id="dvForecastDay2" class="daily__day block"></div>
+                        <div id="dvForecastDay3" class="daily__day block"></div>
+                        <div id="dvForecastDay4" class="daily__day block"></div>
+                        <div id="dvForecastDay5" class="daily__day block"></div>
+                        <div id="dvForecastDay6" class="daily__day block"></div>
+                        <div id="dvForecastDay7" class="daily__day block"></div>
+                    </div>
+            </section>
+                
+            <section class="hourly">
+                    <div class="hourly__content">
+                        <div class="hourly__header">
+                            <h2 class="section__title hourly__title">Hourly forecast</h2>
+                            <select class="dropdown hourly__select" name="hourly__select" id="ddlDay"></select>
+                        </div>
+                        
+                        <div class="hourly__hours">
+                            <div id="dvForecastHours1" class="hourly__hour"></div>
+                            <div id="dvForecastHours2" class="hourly__hour"></div>
+                            <div id="dvForecastHours3" class="hourly__hour"></div>
+                            <div id="dvForecastHours4" class="hourly__hour"></div>
+                            <div id="dvForecastHours5" class="hourly__hour"></div>
+                            <div id="dvForecastHours6" class="hourly__hour"></div>
+                            <div id="dvForecastHours7" class="hourly__hour"></div>
+                            <div id="dvForecastHours8" class="hourly__hour"></div>
+                            <div id="dvForecastHours9" class="hourly__hour"></div>
+                            <div id="dvForecastHours10" class="hourly__hour"></div>
+                            <div id="dvForecastHours11" class="hourly__hour"></div>
+                            <div id="dvForecastHours12" class="hourly__hour"></div>
+                            <div id="dvForecastHours13" class="hourly__hour"></div>
+                            <div id="dvForecastHours14" class="hourly__hour"></div>
+                            <div id="dvForecastHours15" class="hourly__hour"></div>
+                            <div id="dvForecastHours16" class="hourly__hour"></div>
+                            <div id="dvForecastHours17" class="hourly__hour"></div>
+                            <div id="dvForecastHours18" class="hourly__hour"></div>
+                            <div id="dvForecastHours19" class="hourly__hour"></div>
+                            <div id="dvForecastHours20" class="hourly__hour"></div>
+                            <div id="dvForecastHours21" class="hourly__hour"></div>
+                            <div id="dvForecastHours22" class="hourly__hour"></div>
+                            <div id="dvForecastHours23" class="hourly__hour"></div>
+                            <div id="dvForecastHours24" class="hourly__hour"></div>
+                        </div>
+                    </div>
+            </section>
+        </div>
+
+    </main>
+</body>
+</html>
