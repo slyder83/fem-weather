@@ -13,6 +13,20 @@ const pPrecipitation = document.querySelector("#pPrecipitation");
 
 let cityName, countryName, weatherData;
 
+function normalizeUnit(unit) {
+	if (!unit) return "";
+	const map = {
+		"mp/h": "mph",
+		"inch": "in"
+	};
+	return map[unit] || unit;
+}
+
+function getUnitLabel(key) {
+	if (!weatherData || !weatherData.current_units) return "";
+	return normalizeUnit(weatherData.current_units[key]);
+}
+
 async function getGeoData() {
     let search = textSearch.value.trim();
 
@@ -46,21 +60,21 @@ async function getGeoData() {
 }
 
 function loadLocationData(locationData) {
-    let location = locationData[0].address;
-    cityName = location.city;
-    countryName = location.country;
-    
-    let dateOptions = {
-        weekday: "long",
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-    }
-    
-    let date = new Intl.DateTimeFormat("en-US", dateOptions).format(new Date());
+	const address = locationData?.[0]?.address || {};
+	cityName = address.city || address.town || address.village || address.municipality || address.hamlet || address.county || address.state || "Unknown";
+	countryName = address.country || (address.country_code ? address.country_code.toUpperCase() : "");
 
-    dvCityCountry.textContent = `${cityName}, ${countryName}`;
-    dvCurrentDate.textContent = date;
+	const dateOptions = {
+		weekday: "long",
+		year: "numeric",
+		month: "short",
+		day: "numeric",
+	};
+
+	const date = new Intl.DateTimeFormat("en-US", dateOptions).format(new Date());
+
+	dvCityCountry.textContent = countryName ? `${cityName}, ${countryName}` : cityName;
+	dvCurrentDate.textContent = date;
 }
 
 async function getWeatherData(lat, lon) {
@@ -95,11 +109,13 @@ async function getWeatherData(lat, lon) {
 }
 
 function loadCurrentWeather() {
-    dvCurrentTemp.textContent = Math.round(weatherData.current.temperature_2m);
-    pFeelsLike.textContent = Math.round(weatherData.current.apparent_temperature);
-    pHumidity.textContent = weatherData.current.relative_humidity_2m;
-    pWind.textContent = `${weatherData.current.wind_speed_10m} ${weatherData.current_units.wind_speed_10m.replace("mp/h", "mph")}`;
-    pPrecipitation.textContent = `${weatherData.current.precipitation} ${weatherData.current_units.precipitation.replace("inch", "in")}`;
+	dvCurrentTemp.textContent = Math.round(weatherData.current.temperature_2m);
+	pFeelsLike.textContent = Math.round(weatherData.current.apparent_temperature);
+	pHumidity.textContent = weatherData.current.relative_humidity_2m;
+	const windUnit = getUnitLabel("wind_speed_10m");
+	const precipUnit = getUnitLabel("precipitation");
+	pWind.textContent = `${weatherData.current.wind_speed_10m} ${windUnit}`;
+	pPrecipitation.textContent = `${weatherData.current.precipitation} ${precipUnit}`;
 }
 
 function loadDailyForecast() {
@@ -118,17 +134,17 @@ function loadDailyForecast() {
             dvForecastDay.removeChild(dvForecastDay.firstChild)
         }
 
-        addDialyElement("p", "daily__day-title", dayOfWeek, "", dvForecastDay, "afterbegin");
-        addDialyElement("img", "daily__day-icon", "", weatherCodeName, dvForecastDay, "beforeend");
-        addDialyElement("div", "daily__day-temps", "", "", dvForecastDay, "beforeend");
+        addDailyElement("p", "daily__day-title", dayOfWeek, "", dvForecastDay, "afterbegin");
+        addDailyElement("img", "daily__day-icon", "", weatherCodeName, dvForecastDay, "beforeend");
+        addDailyElement("div", "daily__day-temps", "", "", dvForecastDay, "beforeend");
 
         let dvDailyTemps = document.querySelector(`#dvForecastDay${i + 1} .daily__day-temps`);
-        addDialyElement("p", "daily__day-high", dailyHigh, "", dvDailyTemps, "afterbegin");
-        addDialyElement("p", "daily__day-low", dailyLow, "", dvDailyTemps, "beforeend");
+        addDailyElement("p", "daily__day-high", dailyHigh, "", dvDailyTemps, "afterbegin");
+        addDailyElement("p", "daily__day-low", dailyLow, "", dvDailyTemps, "beforeend");
     }
 }
 
-function addDialyElement(tag, className, content, weatherCodeName, parentElement, position) {
+function addDailyElement(tag, className, content, weatherCodeName, parentElement, position) {
     const newElement = document.createElement(tag);
     newElement.setAttribute("class", className);
 
@@ -167,9 +183,9 @@ function loadHourlyForecast() {
             dvForecastHour.removeChild(dvForecastHour.firstChild)
         }
 
-        addDialyElement("img", "hourly__hour-icon", "", weatherCodeName, dvForecastHour, "afterbegin");
-        addDialyElement("p", "hourly__hour-time", hour, "", dvForecastHour, "beforeend");
-        addDialyElement("p", "hourly__hour-temp", temperature, "", dvForecastHour, "beforeend");
+        addDailyElement("img", "hourly__hour-icon", "", weatherCodeName, dvForecastHour, "afterbegin");
+        addDailyElement("p", "hourly__hour-time", hour, "", dvForecastHour, "beforeend");
+        addDailyElement("p", "hourly__hour-temp", temperature, "", dvForecastHour, "beforeend");
 
         id++;
     }
@@ -237,3 +253,10 @@ populateDayOfWeek();
 btnSearch.addEventListener("click", getGeoData);
 ddlUnits.addEventListener("change", getGeoData)
 ddlDay.addEventListener("change", loadHourlyForecast);
+
+textSearch.addEventListener("keydown", (e) => {
+	if (e.key === "Enter") {
+		e.preventDefault();
+		getGeoData();
+	}
+});

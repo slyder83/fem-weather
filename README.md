@@ -56,6 +56,13 @@ Aplicación web del clima construida con HTML, CSS y JavaScript siguiendo el tut
 - Se incluyen `skip link`, `label` oculto para el buscador y para el selector de unidades, y estilos de foco.
 - Revisa contraste y tamaños en tus dispositivos/temas.
 
+## Cambios recientes
+
+- Refactor: normalización de unidades usando `current_units` de Open‑Meteo (sin `replace` frágiles).
+- Refactor: mejor parseo de ubicación (fallbacks para `city`, `town`, `village`, etc.).
+- Fix: renombrado `addDialyElement` → `addDailyElement` y actualizaciones de uso.
+- UX: búsqueda al presionar Enter en el input de búsqueda.
+
 ## Limitaciones y próximos pasos
 
 - Manejo de unidades: ya funcional; puede refactorizarse para evitar transformaciones frágiles de etiquetas.
